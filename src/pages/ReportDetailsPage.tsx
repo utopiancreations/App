@@ -105,7 +105,6 @@ import {
     isWorkspaceChat as isWorkspaceChatUtil,
     isWorkspaceMemberLeavingWorkspaceRoom as isWorkspaceMemberLeavingWorkspaceRoomUtil,
     navigateBackOnDeleteTransaction,
-    navigateToPrivateNotes,
     shouldDisableRename as shouldDisableRenameUtil,
     shouldUseFullTitleToDisplay,
 } from '@libs/ReportUtils';
@@ -117,7 +116,6 @@ import {
     clearAvatarErrors,
     clearPolicyRoomNameErrors,
     getReportPrivateNote,
-    hasErrorInPrivateNotes,
     leaveGroupChat,
     leaveRoom,
     setDeleteTransactionNavigateBackUrl,
@@ -524,19 +522,6 @@ function ReportDetailsPage({policy, report, route, reportMetadata}: ReportDetail
                     },
                 });
             }
-        }
-
-        // Prevent displaying private notes option for threads and task reports
-        if (!isChatThread && !isMoneyRequestReport && !isInvoiceReport && !isTaskReport) {
-            items.push({
-                key: CONST.REPORT_DETAILS_MENU_ITEM.PRIVATE_NOTES,
-                translationKey: 'privateNotes.title',
-                icon: expensifyIcons.Pencil,
-                isAnonymousAction: false,
-                shouldShowRightIcon: true,
-                action: () => navigateToPrivateNotes(report, currentUserPersonalDetails.accountID, backTo),
-                brickRoadIndicator: hasErrorInPrivateNotes(report) ? CONST.BRICK_ROAD_INDICATOR_STATUS.ERROR : undefined,
-            });
         }
 
         // Show actions related to Task Reports

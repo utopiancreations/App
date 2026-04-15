@@ -6259,28 +6259,7 @@ function navigateBackOnDeleteTransaction(backRoute: Route | undefined) {
 }
 
 /**
- * Go back to the previous page from the edit private page of a given report
- */
-function goBackFromPrivateNotes(report: OnyxEntry<Report>, accountID?: number, backTo?: string) {
-    if (isEmpty(report) || !accountID) {
-        return;
-    }
-    const currentUserPrivateNote = report.privateNotes?.[accountID]?.note ?? '';
-    if (isEmpty(currentUserPrivateNote)) {
-        const participantAccountIDs = getParticipantsAccountIDsForDisplay(report);
 
-        if (isOneOnOneChat(report)) {
-            Navigation.goBack(ROUTES.PROFILE.getRoute(participantAccountIDs.at(0), backTo));
-            return;
-        }
-
-        if (report?.reportID) {
-            Navigation.goBack(ROUTES.REPORT_WITH_ID_DETAILS.getRoute(report?.reportID, backTo));
-            return;
-        }
-    }
-    Navigation.goBack(ROUTES.PRIVATE_NOTES_LIST.getRoute(report.reportID, backTo));
-}
 
 function navigateOnDeleteExpense(backToRoute: Route) {
     if (isSearchTopmostFullScreenRoute()) {
@@ -10841,19 +10820,7 @@ function shouldAutoFocusOnKeyPress(event: KeyboardEvent): boolean {
 }
 
 /**
- * Navigates to the appropriate screen based on the presence of a private note for the current user.
- */
-function navigateToPrivateNotes(report: OnyxEntry<Report>, accountID: number, backTo?: string) {
-    if (isEmpty(report) || !accountID) {
-        return;
-    }
-    const currentUserPrivateNote = report.privateNotes?.[accountID]?.note ?? '';
-    if (isEmpty(currentUserPrivateNote)) {
-        Navigation.navigate(ROUTES.PRIVATE_NOTES_EDIT.getRoute(report.reportID, accountID, backTo));
-        return;
-    }
-    Navigation.navigate(ROUTES.PRIVATE_NOTES_LIST.getRoute(report.reportID, backTo));
-}
+
 
 /**
  * Get all held transactions of a iouReport
@@ -13628,7 +13595,6 @@ export {
     getWorkspaceChats,
     getWorkspaceIcon,
     goBackToDetailsPage,
-    goBackFromPrivateNotes,
     getHarvestOriginalReportID,
     getPayeeName,
     getReportSummariesForEmptyCheck,
@@ -13754,7 +13720,6 @@ export {
     getDefaultNotificationPreferenceForReport,
     canWriteInReport,
     navigateToDetailsPage,
-    navigateToPrivateNotes,
     navigateBackOnDeleteTransaction,
     parseReportRouteParams,
     parseReportActionHtmlToText,
