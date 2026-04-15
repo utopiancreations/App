@@ -38,7 +38,9 @@ function RulesReceiptRequiredAmountPage({
     const {getCurrencyDecimals} = useCurrencyListActions();
 
     const defaultValue =
-        policy?.maxExpenseAmountNoReceipt === CONST.DISABLED_MAX_EXPENSE_VALUE || !policy?.maxExpenseAmountNoReceipt
+        policy?.maxExpenseAmountNoReceipt === CONST.DISABLED_MAX_EXPENSE_VALUE ||
+        !policy?.maxExpenseAmountNoReceipt ||
+        policy?.maxExpenseAmountNoReceipt === CONST.POLICY.DEFAULT_MAX_AMOUNT_NO_RECEIPT
             ? ''
             : convertToFrontendAmountAsString(policy?.maxExpenseAmountNoReceipt, getCurrencyDecimals(policy?.outputCurrency));
 

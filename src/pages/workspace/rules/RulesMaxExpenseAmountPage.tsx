@@ -37,7 +37,9 @@ function RulesMaxExpenseAmountPage({
     const {getCurrencyDecimals} = useCurrencyListActions();
 
     const defaultValue =
-        policy?.maxExpenseAmount === CONST.DISABLED_MAX_EXPENSE_VALUE || !policy?.maxExpenseAmount
+        policy?.maxExpenseAmount === CONST.DISABLED_MAX_EXPENSE_VALUE ||
+        !policy?.maxExpenseAmount ||
+        policy?.maxExpenseAmount === CONST.POLICY.DEFAULT_MAX_EXPENSE_AMOUNT
             ? ''
             : convertToFrontendAmountAsString(policy?.maxExpenseAmount, getCurrencyDecimals(policy?.outputCurrency));
 

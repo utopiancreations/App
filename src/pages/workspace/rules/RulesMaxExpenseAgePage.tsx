@@ -33,7 +33,12 @@ function RulesMaxExpenseAgePage({
     const {translate} = useLocalize();
     const styles = useThemeStyles();
 
-    const maxExpenseAgeDefaultValue = policy?.maxExpenseAge === CONST.DISABLED_MAX_EXPENSE_VALUE || !policy?.maxExpenseAge ? '' : `${policy?.maxExpenseAge}`;
+    const maxExpenseAgeDefaultValue =
+        policy?.maxExpenseAge === CONST.DISABLED_MAX_EXPENSE_AGE ||
+        !policy?.maxExpenseAge ||
+        policy?.maxExpenseAge === CONST.POLICY.DEFAULT_MAX_EXPENSE_AGE
+            ? ''
+            : `${policy?.maxExpenseAge}`;
 
     const [maxExpenseAgeValue, setMaxExpenseAgeValue] = useState(maxExpenseAgeDefaultValue);
 
