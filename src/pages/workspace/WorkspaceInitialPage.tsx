@@ -231,7 +231,7 @@ function WorkspaceInitialPage({policyDraft, policy: policyProp, route}: Workspac
     if (isPaidGroupPolicy(policy) && shouldShowProtectedItems) {
         workspaceMenuItems.push({
             translationKey: 'common.reports',
-            icon: expensifyIcons.Document,
+            icon: expensifyIcons.ReceiptMultiple,
             action: singleExecution(waitForNavigate(() => Navigation.navigate(ROUTES.WORKSPACE_REPORTS.getRoute(policyID)))),
             screenName: SCREENS.WORKSPACE.REPORTS,
             sentryLabel: CONST.SENTRY_LABEL.WORKSPACE.INITIAL.REPORTS,
